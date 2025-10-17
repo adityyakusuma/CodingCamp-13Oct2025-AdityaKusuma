@@ -1,0 +1,170 @@
+/* css/style.css - hanya 1 file CSS untuk seluruh proyek */
+
+/* Reset kecil */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --max-width: 720px;
+  --accent: #2b7a78;
+  --muted: #666;
+  --danger: #d9534f;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+}
+
+body {
+  background: linear-gradient(180deg, #f7fbfb, #eef6f5);
+  color: #083d3d;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 6px 20px rgba(5, 22, 22, 0.08);
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+h2 {
+  margin-top: 18px;
+  margin-bottom: 8px;
+  color: #0b4b4a;
+}
+
+.todo-form {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+.field input[type="text"],
+.field input[type="date"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d7e6e5;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+button.danger {
+  background: var(--danger);
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 8px 0 12px 0;
+  flex-wrap: wrap;
+}
+
+.controls input[type="text"],
+.controls input[type="date"] {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #e0eded;
+}
+
+.todo-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding-bottom: 10px;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #e6f0ef;
+  border-radius: 10px;
+  align-items: center;
+  background: linear-gradient(180deg, #ffffff, #fbfffe);
+}
+
+.todo-main {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.todo-text {
+  font-weight: 600;
+}
+.todo-date {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.item-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.small {
+  padding: 6px 8px;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid #d7e6e5;
+  cursor: pointer;
+  color:#083d3d
+}
+
+.muted {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+  .todo-form {
+    grid-template-columns: 1fr;
+  }
+  .actions {
+    justify-content: stretch;
+    flex-direction: column;
+  }
+}
